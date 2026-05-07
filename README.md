@@ -9,9 +9,9 @@ A template bundles everything needed to spin up a new agent: persona (`.agent/`)
 ```
 agent-templates/
 ├── README.md         this file
-├── SPEC.md           manifest specification (template.yaml v1)
+├── SPEC.md           manifest specification (agent.yaml v1)
 └── <template-id>/
-    ├── template.yaml manifest — the marketplace card
+    ├── agent.yaml manifest — the marketplace card
     ├── README.md     human description rendered in the marketplace UI
     ├── .agent/       persona files copied to the agent at install time
     └── .paddock/     evaluation scenarios + paddock config
