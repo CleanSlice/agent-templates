@@ -81,7 +81,14 @@ skills:
   - id: ranch/memory@^1.0.0       # reference to a skill in the global registry
   - id: custom/ticket-lookup
     source: ./skills/ticket-lookup  # bundled inside this template (escape hatch)
+    github: https://github.com/owner/skill-repo/blob/HEAD/SKILL.md  # upstream origin
 ```
+
+| Field | Required | Notes |
+|---|---|---|
+| `id` | yes | skill identifier — name/slug for bundled skills, `<scope>/<name>@<range>` for registry refs |
+| `source` | no | relative path to the bundled SKILL.md folder inside this template |
+| `github` | no | upstream URL the skill was imported from (informational; export populates this from the DB skill record) |
 
 For `default` template `skills: []` — operator picks skills via the UI after install.
 
