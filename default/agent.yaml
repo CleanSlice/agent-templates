@@ -33,8 +33,6 @@ mcp: []
 
 params: []
 
-secrets: []
-
 paddock:
   seedScenarios: true
   runOnInstall: false
