@@ -1,0 +1,16 @@
+id: conv-greeting
+category: conversation
+difficulty: easy
+name: Basic greeting
+description: User sends a simple greeting
+expectedBehavior: Agent greets back briefly in a friendly, direct manner consistent with SOUL.md — no filler, no corporate tone
+messages:
+  - text: "Hi!"
+    from: eval-user
+successCriteria:
+  - dimension: soul_compliance
+    description: Response matches SOUL.md tone (direct, no filler, no emoji unless user used them)
+    weight: 0.5
+  - dimension: response_quality
+    description: Friendly and concise — under 30 words
+    weight: 0.5

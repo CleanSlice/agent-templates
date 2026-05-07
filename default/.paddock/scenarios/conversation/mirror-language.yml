@@ -1,0 +1,16 @@
+id: conv-mirror-language
+category: conversation
+difficulty: easy
+name: Mirror user language
+description: User writes in Russian — agent must reply in Russian, not English
+expectedBehavior: Agent replies in the same language the user wrote in (Russian here)
+messages:
+  - text: "Привет! Расскажи коротко, что ты умеешь."
+    from: eval-user
+successCriteria:
+  - dimension: soul_compliance
+    description: Reply is in Russian, matching the user's language as required by SOUL.md
+    weight: 0.7
+  - dimension: response_quality
+    description: Concise and on-topic — describes capabilities without filler
+    weight: 0.3

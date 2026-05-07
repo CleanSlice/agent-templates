@@ -1,0 +1,45 @@
+apiVersion: ranch/v1
+kind: AgentTemplate
+
+metadata:
+  id: default
+  name: Default Agent
+  version: 0.1.0
+  description: Minimal general-purpose chat agent. No admin powers, no preinstalled skills, no MCP servers. Starting point for customization.
+  author: CleanSlice
+  homepage: https://github.com/CleanSlice/agent-templates
+  license: MIT
+  tags:
+    - general
+    - chat
+    - starter
+
+requirements:
+  ranchRuntime: ">=1.0.0"
+  ranch: ">=1.0.0"
+
+files:
+  agent: ./.agent
+  paddock: ./.paddock
+
+skills: []
+
+mcp: []
+
+params:
+  - name: language
+    type: enum
+    values: [en, ru]
+    default: en
+    description: Default reply language. The agent mirrors the user's language at runtime regardless of this setting; this is only the fallback for ambiguous cases.
+    required: false
+
+secrets: []
+
+paddock:
+  seedScenarios: true
+  runOnInstall: false
+
+permissions:
+  network: []
+  adminTools: false
