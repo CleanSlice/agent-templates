@@ -31,16 +31,7 @@ skills: []
 
 mcp: []
 
-params:
-  - name: language
-    type: enum
-    values: [en, ru]
-    default: en
-    required: false
-    label: Default language
-    hint: Fallback when the user's language is ambiguous. The agent mirrors the user's language at runtime regardless.
-    groupId: locale
-    groupLabel: Localization
+params: []
 
 secrets: []
 

@@ -22,9 +22,7 @@ Use this as a base when you want to:
 
 ## Install-time parameters
 
-- `language` (enum: `en`, `ru`, default `en`) — fallback reply language for ambiguous cases. The agent mirrors the user's language at runtime regardless.
-
-No secrets are required.
+None — the default template has no params or secrets to fill in. SOUL.md handles language mirroring at runtime, so there is nothing to configure at install.
 
 ## After install
 
