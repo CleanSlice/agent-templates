@@ -24,6 +24,9 @@ One folder per template. Versions are tracked via git tags on this repo (e.g. `d
 | ID | What it is |
 |----|------------|
 | [`default`](./default) | Minimal, neutral chat agent. No admin powers, no preinstalled skills, no MCP. Starting point for customization. |
+| [`xquik-social-research`](./xquik-social-research) | X research agent with Xquik MCP, source provenance, secret isolation, and approval-gated write actions. |
+
+Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.
 
 ## Authoring a new template
 

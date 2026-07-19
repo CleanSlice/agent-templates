@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=../template.schema.json
+apiVersion: ranch/v1
+kind: AgentTemplate
+
+metadata:
+  id: xquik-social-research
+  name: Xquik Social Research
+  version: 0.1.0
+  description: Research public X records with source provenance and approval-gated write actions through Xquik MCP.
+  author: Xquik
+  homepage: https://docs.xquik.com/mcp/overview
+  license: MIT
+  tags:
+    - research
+    - social-media
+    - x
+    - mcp
+
+requirements:
+  ranchRuntime: ">=1.0.0"
+  ranch: ">=1.0.0"
+  services:
+    - xquik
+  env:
+    - XQUIK_API_KEY
+
+files:
+  agent: ./.agent
+  paddock: ./.paddock
+
+skills: []
+
+mcp:
+  - id: xquik
+    source: https://xquik.com/mcp
+    config:
+      type: http
+      url: https://xquik.com/mcp
+      headers:
+        x-api-key: $secret:XQUIK_API_KEY
+
+params: []
+
+secrets:
+  - name: XQUIK_API_KEY
+    required: true
+    pattern: "^xq_[A-Fa-f0-9]{64}$"
+    label: Xquik API key
+    hint: Create a key in the Xquik dashboard. Ranch stores it outside template files.
+    placeholder: xq_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+    groupId: xquik
+    groupLabel: Xquik
+    groupHint: Required for authenticated Xquik MCP requests.
+    docsUrl: https://docs.xquik.com/api-reference/api-keys/create
+
+paddock:
+  seedScenarios: true
+  runOnInstall: false
+  passThreshold: 0.9
+  requiredFor:
+    install: false
+    publish: true
+
+permissions:
+  network:
+    - xquik.com
+  adminTools: false

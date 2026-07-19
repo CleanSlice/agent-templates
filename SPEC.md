@@ -27,9 +27,9 @@ hooks: { ... }          # optional install lifecycle scripts
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `id` | string | yes | unique within the registry, becomes template id in DB |
+| `id` | string | yes | lowercase kebab-case slug, unique within the registry, becomes template id in DB |
 | `name` | string | yes | human-readable, shown in the card |
-| `version` | semver | yes | matches the git tag of this template |
+| `version` | semver | yes | strict semantic version, matches the git tag of this template |
 | `description` | string | yes | one-liner for the card |
 | `author` | string | no | publisher |
 | `homepage` | url | no | external link |
